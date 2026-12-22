@@ -1,0 +1,70 @@
+# Local media: add your own files, never commit them.
+# Keep this list broad enough to cover images, animations and recordings.
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.webp
+*.bmp
+*.ico
+*.tif
+*.tiff
+*.avif
+*.heic
+*.svg
+*.psd
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.webm
+*.mp3
+*.wav
+*.flac
+*.m4a
+
+# LittleCity: saves written beside index.html by the File System Access API.
+/LittleCity/littlecity.*.json
+
+# Pgent: private knowledge documents and the indexes generated from them.
+/Pgent/Agent/fin_knowledge/
+/Pgent/Agent/paper_knowledge/
+
+# Python caches and virtual environments.
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Node dependencies.
+node_modules/
+
+# Secrets and machine-local overrides.
+.env
+.env.*
+*.local
+*.log
+
+# Editors and operating systems.
+.idea/
+.vscode/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Documentation: only the repository overview and each project's top-level
+# README.md / README_cn.md are tracked; all other Markdown files stay local.
+*.md
+!/README.md
+!/LittleCity/README.md
+!/LittleCity/README_cn.md
+!/Pgent/README.md
+!/Pgent/README_cn.md

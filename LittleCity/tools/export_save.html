@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>导出存档</title>
+<style>body{font-family:"Microsoft YaHei",system-ui,sans-serif;max-width:720px;margin:40px auto;padding:0 20px;line-height:1.7}button{font-family:inherit;padding:8px 14px;margin:4px;cursor:pointer}li{margin:4px 0}</style></head>
+<body>
+<h2>小城故事 · 导出存档</h2>
+<p>在<b>和游戏相同的浏览器</b>里打开这个页面（同一个 file:// 来源的 localStorage 是共享的）。下面的存档来自浏览器内存档：</p>
+<ul id="list"></ul>
+<p>导出后把 <code>.json</code> 文件放到 <code>index.html</code> 所在文件夹；在游戏的「存档」面板点「选择存档目录」后就能直接载入。</p>
+<script>
+const KEYS=[['littlecity.save.v3','自动存档（当前进度）'],['littlecity.slot.slot1','存档位 1'],['littlecity.slot.slot2','存档位 2'],['littlecity.slot.slot3','存档位 3'],['littlecity.save.v2','旧版 v2'],['littlecity.save.v1','旧版 v1']];
+const list=document.getElementById('list');
+function info(raw){ try{ const d=JSON.parse(raw); return `${d.map||'旧版'} 地图 · ${Number((d.cash||0).toFixed(2)).toLocaleString()} 元 · ${(d.structures||[]).length} 座建筑${d.savedAt?' · '+new Date(d.savedAt).toLocaleString():''}`; }catch(e){ return '（无法解析）'; } }
+function download(text,name){ if(window.showSaveFilePicker){ window.showSaveFilePicker({suggestedName:name, types:[{description:'存档',accept:{'application/json':['.json']}}]}).then(async fh=>{ const w=await fh.createWritable(); await w.write(text); await w.close(); }).catch(()=>{}); return; } const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([text],{type:'application/json'})); a.download=name; a.click(); }
+for(const [k,label] of KEYS){ const raw=localStorage.getItem(k); const li=document.createElement('li'); if(!raw){ li.textContent=label+'：空'; list.appendChild(li); continue; }
+  li.innerHTML=`<b>${label}</b> — ${info(raw)} `; const b=document.createElement('button'); b.textContent='导出为 littlecity.slotzmy.json'; b.onclick=()=>download(raw,'littlecity.slotzmy.json'); li.appendChild(b);
+  const b2=document.createElement('button'); b2.textContent='导出为 '+k.replace(/^littlecity\./,'littlecity.')+'.json'; b2.onclick=()=>download(raw,k+'.json'); li.appendChild(b2); list.appendChild(li); }
+</script></body></html>
